@@ -169,8 +169,16 @@ td select{padding:5px 8px;font-size:.86rem;min-width:130px}
 dialog.modal{position:fixed;inset:0;z-index:30;border:0;width:100vw;max-width:none;height:100vh;max-height:none;margin:0;padding:20px;background:transparent;overflow:auto;color:var(--ink)}
 dialog.modal::backdrop{background:rgba(11,16,36,.6)}
 .mbox{width:100%;max-width:780px;margin:24px auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
-.stream-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
-.stream-grid .chk{font-size:.88rem;align-items:center}
+.stream-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.stream-tile{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 .88rem Figtree,sans-serif;cursor:pointer;text-align:left}
+.stream-tile:hover{border-color:var(--brand)}
+.stream-tile.on{background:color-mix(in srgb,var(--brand) 14%,var(--surface));border-color:var(--brand);color:var(--brand);font-weight:700}
+.ccard-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.clogo{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.clogo-badge{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;position:relative}
+.clogo-badge svg{width:28px;height:28px}
+.clogo-type{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 22%,var(--surface));color:var(--ink);white-space:nowrap}
+.brand-mark{width:28px;height:28px;flex-shrink:0;display:block}
 .age-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .age-row .chk{font-weight:500;align-items:center}
 .crm-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px 14px;background:color-mix(in srgb,var(--bg) 65%,var(--surface));border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.9rem}
@@ -238,7 +246,7 @@ footer{padding:30px 0 92px;color:var(--muted);font-size:.88rem;border-top:1px so
 <a class="skip" href="#app">Skip to main content</a>
 <header id="hdr"><div class="wrap">
 <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" title="Menu" aria-expanded="false" aria-controls="sideDrawer">⋮</button>
-<a class="logo" href="#home"><span aria-hidden="true">🎓</span> NextStep Education</a>
+<a class="logo" href="#home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2433c9"/><rect x="6" y="20" width="5" height="6" rx="1.2" fill="#fff" opacity=".55"/><rect x="13" y="15" width="5" height="11" rx="1.2" fill="#fff" opacity=".8"/><rect x="20" y="10" width="6" height="16" rx="1.2" fill="#ffc22e"/><path d="M16 4 8 7.5 16 11l6.5-2.9V12h1.5V7.5L16 4z" fill="#ffc22e"/></svg><span>NextStep Education</span></a>
 <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
 <nav id="nav" aria-label="Primary"></nav>
 <a class="btn sm hcta" href="#apply">Free counselling</a>
@@ -255,7 +263,7 @@ footer{padding:30px 0 92px;color:var(--muted);font-size:.88rem;border-top:1px so
 <main class="wrap" id="app"></main>
 
 <footer><div class="wrap fgrid">
-<div><div class="logo" style="margin-bottom:6px"><span aria-hidden="true">🎓</span> NextStep Education</div>
+<div><div class="logo" style="margin-bottom:6px"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2433c9"/><rect x="6" y="20" width="5" height="6" rx="1.2" fill="#fff" opacity=".55"/><rect x="13" y="15" width="5" height="11" rx="1.2" fill="#fff" opacity=".8"/><rect x="20" y="10" width="6" height="16" rx="1.2" fill="#ffc22e"/><path d="M16 4 8 7.5 16 11l6.5-2.9V12h1.5V7.5L16 4z" fill="#ffc22e"/></svg><span>NextStep Education</span></div>
 <p>Free admission guidance for students after 12th or Intermediate.</p>
 <p id="footContact"></p></div>
 <div><b>Explore</b>
@@ -405,14 +413,22 @@ async function checkAdmin(id){
 }
 const setup = () => ready ? '' : '<div class="note">Supabase is not connected yet. Check <code>CONFIG.supabaseUrl</code> and <code>CONFIG.supabaseAnonKey</code> at the top of this file.</div>';
 
+function collegeInitials(name){
+  const words = String(name||'').trim().split(/\s+/).filter(w => !/^(of|and|for|the|in)$/i.test(w));
+  return ((words[0]||'N')[0] + (words[1]||'')[0] || 'NS').toUpperCase();
+}
+function collegeLogo(c){
+  const ini = esc(collegeInitials(c.name));
+  return `<div class="clogo-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2 5 6.5V15c0 7.2 4.7 12.7 11 15 6.3-2.3 11-7.8 11-15V6.5L16 2z" fill="var(--brand)"/><text x="16" y="19.5" text-anchor="middle" font-family="Figtree,sans-serif" font-size="10.5" font-weight="800" fill="#fff">${ini}</text></svg></div>`;
+}
 function collegeCard(c, btn){
   const on = cmp.includes(c.id);
-  return `<div class="card ccard${on?' picked':''}"><div class="ico" aria-hidden="true">${ICON[(c.streams||[])[0]]||'🎓'}</div>
-<div class="meta">${esc(c.city)} · ${esc(c.type||'Partner')}</div>
+  return `<div class="card ccard${on?' picked':''}">
+<div class="ccard-head"><div class="clogo">${collegeLogo(c)}<div class="meta" style="margin:0">${esc(c.city)}</div></div><span class="clogo-type">${esc(c.type||'Partner')}</span></div>
 <h3>${esc(c.name)}</h3>
-<div>${(c.streams||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+<div>${(c.streams||[]).map(s=>`<span class="tag">${ICON[s]||''} ${esc(s)}</span>`).join('')}</div>
 <div class="fee">${esc(c.fees||'Fees on enquiry')}</div>
-<p class="muted" style="font-size:.88rem;margin-bottom:10px">${esc(c.approval||'')}</p>
+<p class="muted" style="font-size:.88rem;margin-bottom:10px">${c.approval ? '✓ ' + esc(c.approval) : ''}</p>
 ${btn?`<div class="card-foot"><a class="btn sm" href="#apply" data-pick="${esc(c.id)}">Enquire</a><button type="button" class="cmp-tile${on?' on':''}" data-cmp="${esc(c.id)}" aria-pressed="${on?'true':'false'}">${on?'✓ Comparing':'+ Compare'}</button></div>`:''}</div>`;
 }
 
@@ -459,7 +475,11 @@ ${viewContact()}`;
 function viewColleges(){
   return `${setup()}<section><h2>Our partner colleges</h2>
 <p class="muted">Our service is free for students. We are paid by these partner colleges when a student takes admission through us. We list only our partners, so please compare other colleges too.</p>
-<div class="bar"><input id="q" placeholder="Search by name or city" aria-label="Search colleges"><select id="fs" aria-label="Filter by stream"><option value="">All streams</option>${opts(STREAMS)}</select></div>
+<div class="bar"><input id="q" placeholder="Search by name or city" aria-label="Search colleges"><input type="hidden" id="fs" value=""></div>
+<div class="chips" id="fsTiles" role="group" aria-label="Filter by stream" style="margin-bottom:18px">
+<button type="button" class="chip on" data-fs="" aria-pressed="true">All streams</button>
+${STREAMS.map(s=>`<button type="button" class="chip" data-fs="${esc(s)}" aria-pressed="false">${ICON[s]||''} ${esc(s)}</button>`).join('')}
+</div>
 <div class="grid" id="clist"></div></section>`;
 }
 function fillColleges(){
@@ -510,7 +530,8 @@ function viewApply(){
 
 <div data-s="2"><label for="b">Board / University (optional)</label><input id="b" maxlength="80" placeholder="e.g. CBSE, State Board, Intermediate"></div>
 <div data-s="2"><label for="pc">12th percentage <span class="req">*</span></label><input id="pc" type="number" min="0" max="100" step="0.1" value="${pf.pct==null?'':esc(pf.pct)}" required></div>
-<div data-s="2"><label for="st">Stream interested in <span class="req">*</span></label><select id="st" required><option value="">Select</option>${opts(STREAMS, pf.stream)}</select></div>
+<div class="full" data-s="2"><label id="stLabel">Stream interested in <span class="req">*</span></label><input type="hidden" id="st" value="${esc(pf.stream||'')}">
+<div class="stream-grid" id="stTiles" role="group" aria-labelledby="stLabel">${STREAMS.map(s=>`<button type="button" class="stream-tile${pf.stream===s?' on':''}" data-sttile="${esc(s)}" aria-pressed="${pf.stream===s?'true':'false'}"><span aria-hidden="true">${ICON[s]||'🎓'}</span><span>${esc(s)}</span></button>`).join('')}</div></div>
 <div class="full" data-s="2"><label id="coLabel">Preferred partner college (optional)</label><input type="hidden" id="co" value="${esc(prefill||'')}">
 <div class="pick-grid" id="coTiles" role="group" aria-labelledby="coLabel">
 <button type="button" class="pick-tile${!prefill?' on':''}" data-picktile="" aria-pressed="${!prefill?'true':'false'}"><b>No preference</b><span>Let a counsellor suggest</span></button>
@@ -691,7 +712,7 @@ function adminColleges(){
 <div><label for="cc">City <span class="req">*</span></label><input id="cc" value="${esc(c.city)}"></div>
 <div><label for="ct">Type</label><input id="ct" value="${esc(c.type||'Private')}"></div>
 <div><label for="cf">Fees</label><input id="cf" value="${esc(c.fees)}"></div>
-<div class="full"><label>Streams <span class="req">*</span></label><div class="stream-grid" id="csGrid">${STREAMS.map(s => `<label class="chk"><input type="checkbox" name="cstream" value="${esc(s)}"${curStreams.has(s)?' checked':''}><span>${esc(s)}</span></label>`).join('')}</div></div>
+<div class="full"><label id="csLabel">Streams <span class="req">*</span></label><div class="stream-grid" id="csGrid" role="group" aria-labelledby="csLabel">${STREAMS.map(s => `<button type="button" class="stream-tile${curStreams.has(s)?' on':''}" data-cstream="${esc(s)}" aria-pressed="${curStreams.has(s)?'true':'false'}"><span aria-hidden="true">${ICON[s]||'🎓'}</span><span>${esc(s)}</span></button>`).join('')}</div></div>
 <div class="full"><label for="ca">Approval / accreditation</label><input id="ca" value="${esc(c.approval)}"></div>
 <div class="full"><label class="chk"><input type="checkbox" id="cact"${isActive?' checked':''}><span>Active (visible on the public site once verified)</span></label></div>
 <div class="full row"><button type="button" class="btn" id="cv">${editId?'Save changes':'Add college'}</button>${editId?'<button type="button" class="btn alt" id="cx">Cancel</button>':''}</div>
@@ -727,7 +748,7 @@ function fillAdminColleges(){
 }
 async function saveCollege(){
   const v = id => $('#'+id).value.trim();
-  const streams = $$('input[name="cstream"]:checked').map(el => el.value);
+  const streams = $$('#csGrid .stream-tile.on').map(el => el.dataset.cstream);
   if(!v('cn1') || !v('cc') || !streams.length) return $('#er').textContent = 'Name, city and at least one stream are required.';
   const o = {name:v('cn1'), city:v('cc'), type:v('ct')||'Private', streams, fees:v('cf'), approval:v('ca'), active:$('#cact').checked};
   const {error} = editId ? await sb.from('colleges').update(o).eq('id', editId) : await sb.from('colleges').insert(o);
@@ -1010,10 +1031,35 @@ document.addEventListener('click', async e => {
     });
     return;
   }
+  if(d.sttile !== undefined){
+    const val = d.sttile;
+    const st = $('#st'); if(st) st.value = val;
+    $$('#stTiles .stream-tile').forEach(b => {
+      const on = b.dataset.sttile === val;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    return;
+  }
+  if(d.fs !== undefined){
+    const fs = $('#fs'); if(fs) fs.value = d.fs;
+    $$('#fsTiles .chip').forEach(b => {
+      const on = b.dataset.fs === d.fs;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    fillColleges();
+    return;
+  }
+  if(d.cstream !== undefined){
+    const on = t.classList.toggle('on');
+    t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    return;
+  }
   if(t.id === 'sub') submitLead();
   if(t.id === 'nx'){ const m = stepErr(step); if(m) $('#er').textContent = m; else showStep(step+1, true); }
   if(t.id === 'bk') showStep(step-1, true);
-  if(t.classList.contains('chip')){
+  if(t.classList.contains('chip') && t.parentElement.dataset.k){
     fin[t.parentElement.dataset.k] = d.v;
     $$('.chip', t.parentElement).forEach(x => { const on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     fillFinder();

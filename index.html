@@ -154,9 +154,17 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 tfoot td{font-weight:700;background:color-mix(in srgb,var(--brand) 6%,var(--surface));border-top:1px solid var(--line);border-bottom:0}
 td select{padding:5px 8px;font-size:.86rem;min-width:130px}
 
-/* Compare & Modal */
-.cmp{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;color:var(--muted);cursor:pointer;white-space:nowrap;margin:0;font-weight:500}
-.cmp input{width:16px;height:16px;margin:0;accent-color:var(--brand)}
+/* Compare & College Selection Tiles */
+.ccard.picked{border-color:var(--brand)}
+.cmp-tile{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:10px;font:600 .84rem Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+.cmp-tile:hover{border-color:var(--brand);color:var(--brand)}
+.cmp-tile.on{background:color-mix(in srgb,var(--brand) 14%,var(--surface));border-color:var(--brand);color:var(--brand)}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px;margin-top:4px}
+.pick-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:600 .88rem Figtree,sans-serif;cursor:pointer}
+.pick-tile span{font-size:.78rem;font-weight:400;color:var(--muted)}
+.pick-tile:hover{border-color:var(--brand)}
+.pick-tile.on{background:color-mix(in srgb,var(--brand) 12%,var(--surface));border-color:var(--brand);color:var(--brand)}
+.pick-tile.on span{color:var(--ink)}
 .cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--surface);border:1.5px solid var(--brand);border-radius:99px;padding:8px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(14,21,51,.18);max-width:calc(100vw - 24px);font-size:.9rem}
 dialog.modal{position:fixed;inset:0;z-index:30;border:0;width:100vw;max-width:none;height:100vh;max-height:none;margin:0;padding:20px;background:transparent;overflow:auto;color:var(--ink)}
 dialog.modal::backdrop{background:rgba(11,16,36,.6)}
@@ -398,13 +406,14 @@ async function checkAdmin(id){
 const setup = () => ready ? '' : '<div class="note">Supabase is not connected yet. Check <code>CONFIG.supabaseUrl</code> and <code>CONFIG.supabaseAnonKey</code> at the top of this file.</div>';
 
 function collegeCard(c, btn){
-  return `<div class="card ccard"><div class="ico" aria-hidden="true">${ICON[(c.streams||[])[0]]||'🎓'}</div>
+  const on = cmp.includes(c.id);
+  return `<div class="card ccard${on?' picked':''}"><div class="ico" aria-hidden="true">${ICON[(c.streams||[])[0]]||'🎓'}</div>
 <div class="meta">${esc(c.city)} · ${esc(c.type||'Partner')}</div>
 <h3>${esc(c.name)}</h3>
 <div>${(c.streams||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
 <div class="fee">${esc(c.fees||'Fees on enquiry')}</div>
 <p class="muted" style="font-size:.88rem;margin-bottom:10px">${esc(c.approval||'')}</p>
-${btn?`<div class="card-foot"><a class="btn sm" href="#apply" data-pick="${esc(c.id)}">Enquire</a><label class="cmp"><input type="checkbox" data-cmp="${esc(c.id)}"${cmp.includes(c.id)?' checked':''}> Compare</label></div>`:''}</div>`;
+${btn?`<div class="card-foot"><a class="btn sm" href="#apply" data-pick="${esc(c.id)}">Enquire</a><button type="button" class="cmp-tile${on?' on':''}" data-cmp="${esc(c.id)}" aria-pressed="${on?'true':'false'}">${on?'✓ Comparing':'+ Compare'}</button></div>`:''}</div>`;
 }
 
 function viewContact(){
@@ -502,7 +511,11 @@ function viewApply(){
 <div data-s="2"><label for="b">Board / University (optional)</label><input id="b" maxlength="80" placeholder="e.g. CBSE, State Board, Intermediate"></div>
 <div data-s="2"><label for="pc">12th percentage <span class="req">*</span></label><input id="pc" type="number" min="0" max="100" step="0.1" value="${pf.pct==null?'':esc(pf.pct)}" required></div>
 <div data-s="2"><label for="st">Stream interested in <span class="req">*</span></label><select id="st" required><option value="">Select</option>${opts(STREAMS, pf.stream)}</select></div>
-<div data-s="2"><label for="co">Preferred partner college</label><select id="co"><option value="">No preference</option>${activeColleges.map(c=>`<option value="${esc(c.id)}"${c.id===prefill?' selected':''}>${esc(c.name)} (${esc(c.city)})</option>`).join('')}</select></div>
+<div class="full" data-s="2"><label id="coLabel">Preferred partner college (optional)</label><input type="hidden" id="co" value="${esc(prefill||'')}">
+<div class="pick-grid" id="coTiles" role="group" aria-labelledby="coLabel">
+<button type="button" class="pick-tile${!prefill?' on':''}" data-picktile="" aria-pressed="${!prefill?'true':'false'}"><b>No preference</b><span>Let a counsellor suggest</span></button>
+${activeColleges.map(c=>`<button type="button" class="pick-tile${c.id===prefill?' on':''}" data-picktile="${esc(c.id)}" aria-pressed="${c.id===prefill?'true':'false'}"><b>${esc(c.name)}</b><span>${esc(c.city)} · ${esc((c.streams||[]).join(', '))}</span></button>`).join('')}
+</div></div>
 
 <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
 
@@ -890,7 +903,8 @@ function confirmTwice(t, key){
 function cbar(){
   let b = $('#cbar');
   if(!b){ b = document.createElement('div'); b.id = 'cbar'; document.body.append(b); }
-  const hide = document.body.classList.contains('route-admin');
+  const r = (location.hash || '#home').slice(1);
+  const hide = r === 'admin' || r === 'apply';
   const show = cmp.length > 0 && !hide;
   document.body.classList.toggle('has-cmp', show);
   b.className = show ? 'cbar' : '';
@@ -972,6 +986,30 @@ document.addEventListener('click', async e => {
     return;
   }
   if(d.pick) prefill = d.pick;
+  if(d.cmp){
+    const id = d.cmp, has = cmp.includes(id);
+    if(!has && cmp.length >= 3){ flash('You can compare up to 3 colleges.'); return; }
+    cmp = has ? cmp.filter(x => x !== id) : [...cmp, id];
+    const nowOn = !has;
+    $$(`[data-cmp="${CSS.escape(id)}"]`).forEach(b => {
+      b.classList.toggle('on', nowOn);
+      b.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
+      b.textContent = nowOn ? '✓ Comparing' : '+ Compare';
+      const card = b.closest('.ccard'); if(card) card.classList.toggle('picked', nowOn);
+    });
+    cbar();
+    return;
+  }
+  if(d.picktile !== undefined){
+    const val = d.picktile;
+    const co = $('#co'); if(co) co.value = val;
+    $$('#coTiles .pick-tile').forEach(b => {
+      const on = b.dataset.picktile === val;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    return;
+  }
   if(t.id === 'sub') submitLead();
   if(t.id === 'nx'){ const m = stepErr(step); if(m) $('#er').textContent = m; else showStep(step+1, true); }
   if(t.id === 'bk') showStep(step-1, true);
@@ -1129,11 +1167,6 @@ document.addEventListener('input', e => {
 document.addEventListener('change', async e => {
   const t = e.target;
   if(t.id === 'fs') fillColleges();
-  if(t.dataset.cmp){
-    if(t.checked && cmp.length >= 3){ t.checked = false; flash('You can compare up to 3 colleges.'); }
-    else cmp = t.checked ? [...cmp, t.dataset.cmp] : cmp.filter(x => x !== t.dataset.cmp);
-    cbar();
-  }
   if(t.id === 'ls' || t.id === 'lv') fillLeads();
   if(t.id === 'cvf' || t.id === 'carch') fillAdminColleges();
   if(t.dataset.st){

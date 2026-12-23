@@ -1,0 +1,14 @@
+schema.sql
+migrations/
+docs/
+*.sql
+*.md
+.git
+.env
+.env.*
+*.pem
+*.key
+node_modules
+docker-compose.yml
+Dockerfile
+.dockerignore

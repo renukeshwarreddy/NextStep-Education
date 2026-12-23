@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NextStep Education — Free College Admissions Guidance</title>
+<meta name="description" content="Free admission counselling for students after 12th or Intermediate in India. Compare partner colleges on fees and approvals.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232433c9'/%3E%3Cpath d='M32 16 10 26l22 10 18-8.2V42h4V26L32 16zm-13 18.6v7.4c0 3.9 5.8 7 13 7s13-3.1 13-7v-7.4L32 40.5l-13-5.9z' fill='%23ffc22e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--ink:#0e1533;--muted:#525d7d;--line:#dde2f0;--brand:#2433c9;--brand-ink:#fff;--accent:#ffc22e;--accent-ink:#0e1533;--hero-bg:#2433c9;--hero-ink:#fff;--ok:#1f6f43;--bad:#b3392f;--wa:#1d7a47;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1024;--surface:#131a38;--ink:#eef1ff;--muted:#a3acd0;--line:#252e57;--brand:#8a9bff;--brand-ink:#0b1024;--accent:#ffd05c;--accent-ink:#0e1533;--hero-bg:#1c2680;--hero-ink:#eef1ff;--ok:#6cc58d;--bad:#ef8a80;--wa:#1f8a51;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1024;--surface:#131a38;--ink:#eef1ff;--muted:#a3acd0;--line:#252e57;--brand:#8a9bff;--brand-ink:#0b1024;--accent:#ffd05c;--accent-ink:#0e1533;--hero-bg:#1c2680;--hero-ink:#eef1ff;--ok:#6cc58d;--bad:#ef8a80;--wa:#1f8a51;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.15;letter-spacing:-.015em;margin:0 0 .5rem}
+h1{font-size:clamp(2.2rem,5.2vw,3.6rem);font-weight:800;line-height:1.05;margin-bottom:14px}
+h2{font-size:clamp(1.45rem,3vw,1.8rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1rem}
+.muted{color:var(--muted)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+body.route-admin main.wrap{max-width:1220px}
+section{padding:28px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;z-index:50;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:0 0 8px 0;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+
+/* App shell with collapsible left menu drawer (hidden until 3-dots button is clicked) */
+.shell{display:block;min-height:calc(100vh - 61px)}
+.drawer-backdrop{position:fixed;inset:0;top:calc(61px + env(safe-area-inset-top,0px));z-index:14;background:rgba(11,16,36,.42);display:none}
+body.menu-open .drawer-backdrop{display:block}
+.sidenav{position:fixed;top:calc(61px + env(safe-area-inset-top,0px));left:0;bottom:0;width:240px;max-width:82vw;z-index:15;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:16px 12px;display:none;flex-direction:column;gap:4px;box-shadow:6px 0 24px rgba(14,21,51,.14)}
+body.menu-open .sidenav{display:flex}
+.sidenav-title{font-size:.82rem;font-weight:700;color:var(--muted);padding:4px 10px 8px;margin:0}
+.sidenav #sideNav a{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.94rem}
+.sidenav #sideNav a.on{background:var(--brand);color:var(--brand-ink);font-weight:600}
+.sidenav #sideNav a:hover:not(.on){background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.sidenav .side-cta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.sidenav .side-cta .btn{width:100%;color:var(--brand-ink)}
+.content-col{min-width:0;display:flex;flex-direction:column;min-height:calc(100vh - 61px)}
+.content-col > main{flex:1 0 auto;width:100%}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.logo{display:inline-flex;align-items:center;gap:7px;font-family:'Bricolage Grotesque',Georgia,sans-serif;font-weight:800;font-size:1.18rem;color:var(--brand);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:4px;align-items:center}
+nav a{padding:8px 11px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.94rem;white-space:nowrap}
+nav a.on{background:var(--brand);color:var(--brand-ink);font-weight:600}
+nav a:hover:not(.on){background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;font-size:1rem;flex-shrink:0}
+.icon-btn:hover{border-color:var(--brand)}
+#themeBtn{order:2}
+.hcta{order:3}
+.menu-btn{display:inline-grid;order:-1;font-size:1.3rem;font-weight:700;line-height:1}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 18px;font:700 .95rem Figtree,sans-serif;cursor:pointer;background:var(--brand);color:var(--brand-ink);text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.sun,.btn.hcta{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn.bad{background:var(--bad);color:#fff}
+
+/* Hero with ascending steps */
+.hero2{display:grid;grid-template-columns:1.05fr .95fr;gap:20px 32px;align-items:end;background:var(--hero-bg);color:var(--hero-ink);border-radius:26px;padding:46px 38px 0;margin:20px 0 8px;overflow:hidden}
+.hero2 .txt{align-self:center;padding-bottom:46px}
+.hero2 .lead{font-size:1.08rem;max-width:480px;opacity:.94}
+.hero2 .row{margin-top:22px}
+.stairs{position:relative;height:290px;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:0}
+.stair{padding:14px 12px;display:flex;flex-direction:column;gap:3px;font-size:.88rem;line-height:1.25;border-radius:12px 12px 0 0}
+.stair span{opacity:.88;font-size:.8rem}
+.s1{height:112px;background:rgba(255,255,255,.16)}
+.s2{height:172px;background:rgba(255,255,255,.28)}
+.s3{height:232px;background:var(--accent);color:var(--accent-ink)}
+.cap{position:absolute;font-size:2rem;line-height:1;left:calc(83.33% - 16px);bottom:232px;animation:climb 2.6s .5s both ease-in-out}
+@keyframes climb{0%,18%{left:calc(16.66% - 16px);bottom:112px}50%,62%{left:calc(50% - 16px);bottom:172px}100%{left:calc(83.33% - 16px);bottom:232px}}
+@media (prefers-reduced-motion:reduce){.cap{animation:none}}
+
+/* Cards & layout */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ccard{display:flex;flex-direction:column}
+.ccard .card-foot{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:6px}
+.ccard .meta{font-size:.87rem;color:var(--muted);margin-bottom:6px}
+.ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--brand) 12%,transparent);font-size:1.25rem;margin-bottom:10px}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);margin:0 4px 4px 0}
+.tag.off{background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.fee{font-weight:700;margin:8px 0 4px}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 36px}
+.why div{border-left:4px solid var(--accent);padding:2px 0 2px 16px}
+.why b{display:block;font-size:1.05rem;margin-bottom:3px}
+.cta{background:var(--brand);color:var(--brand-ink);border-radius:22px;padding:32px 28px}
+.cta h2{margin-bottom:6px}
+.cta p{margin:0;opacity:.94}
+.cta .row{margin-top:18px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.contact-grid a{color:var(--brand);font-weight:600;text-decoration:none}
+.contact-grid a:hover{text-decoration:underline}
+
+/* Forms & controls */
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}
+input[type=range]{accent-color:var(--brand);padding:0;height:28px;border:0;background:transparent}
+.bar > input{flex:2 1 200px;width:auto}
+.bar > select{flex:1 1 150px;width:auto}
+label{display:block;font-size:.88rem;font-weight:600;margin-bottom:5px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.93rem;cursor:pointer;margin:0}
+.chk input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:99px;font:500 .9rem Figtree,sans-serif;cursor:pointer}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:14px 0 8px}
+.prog i{display:block;height:100%;width:33.4%;background:var(--accent);transition:width .25s ease}
+.summary{background:color-mix(in srgb,var(--brand) 6%,var(--surface));border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 14px;margin-bottom:14px}
+.summary div b{color:var(--muted);font-weight:600;font-size:.8rem;display:block}
+.note{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 14%,var(--surface));font-size:.92rem;margin-bottom:16px}
+.note.ok{background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.err{color:var(--bad);font-size:.9rem;font-weight:500;margin-top:8px}
+.req{color:var(--bad)}
+
+/* FAQ */
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style-position:outside}
+details.faq p{margin:8px 0 0}
+details.rep-detail{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px;margin-top:10px}
+details.rep-detail summary{cursor:pointer;font-weight:600;list-style-position:outside}
+
+/* Admin */
+.login{max-width:400px;margin:36px auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat b{display:block;font:800 1.9rem 'Bricolage Grotesque',Georgia,sans-serif;color:var(--brand)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:9px;font:600 .9rem Figtree,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.9rem}
+table.compact{min-width:0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:.82rem;font-weight:600;color:var(--muted);background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;background:color-mix(in srgb,var(--brand) 6%,var(--surface));border-top:1px solid var(--line);border-bottom:0}
+td select{padding:5px 8px;font-size:.86rem;min-width:130px}
+
+/* Compare & Modal */
+.cmp{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;color:var(--muted);cursor:pointer;white-space:nowrap;margin:0;font-weight:500}
+.cmp input{width:16px;height:16px;margin:0;accent-color:var(--brand)}
+.cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--surface);border:1.5px solid var(--brand);border-radius:99px;padding:8px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(14,21,51,.18);max-width:calc(100vw - 24px);font-size:.9rem}
+dialog.modal{position:fixed;inset:0;z-index:30;border:0;width:100vw;max-width:none;height:100vh;max-height:none;margin:0;padding:20px;background:transparent;overflow:auto;color:var(--ink)}
+dialog.modal::backdrop{background:rgba(11,16,36,.6)}
+.mbox{width:100%;max-width:780px;margin:24px auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stream-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.stream-grid .chk{font-size:.88rem;align-items:center}
+.age-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.age-row .chk{font-weight:500;align-items:center}
+.crm-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px 14px;background:color-mix(in srgb,var(--bg) 65%,var(--surface));border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.9rem}
+.crm-kv div b{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
+.crm-kv a{color:var(--brand);font-weight:600;text-decoration:none}
+.crm-kv a:hover{text-decoration:underline}
+.crm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+textarea.crm-notes{min-height:92px;resize:vertical}
+.vbadge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.vbadge.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.vbadge.pend{background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.sub-meta{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+
+/* Floating WhatsApp button */
+.wa-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:18;width:54px;height:54px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;text-decoration:none;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.wa-fab:hover{filter:brightness(1.08)}
+.wa-fab svg{width:28px;height:28px;fill:currentColor}
+body.has-cmp .wa-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.route-admin .wa-fab{display:none}
+
+/* Footer */
+footer{padding:30px 0 92px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:34px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1.6fr;gap:24px}
+.fgrid a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+.fgrid a:hover{color:var(--brand)}
+.fgrid b{display:block;margin-bottom:6px;color:var(--ink)}
+.fgrid p{margin:0 0 6px}
+
+/* Responsive */
+@media (max-width:1020px){
+  .hero2{grid-template-columns:1fr;padding:30px 22px 0;border-radius:20px}
+  .hero2 .txt{padding-bottom:8px}
+}
+@media (max-width:940px){.hcta{display:none}}
+@media (max-width:760px){
+  header .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  nav{display:none!important}
+  .hero2{grid-template-columns:1fr;padding:30px 18px 0;border-radius:20px}
+  .hero2 .txt{padding-bottom:8px}
+  .stairs{height:245px}
+  .stair{padding:10px 8px;font-size:.78rem}
+  .stair span{font-size:.72rem;line-height:1.2}
+  .s1{height:112px}.s2{height:166px}.s3{height:220px}
+  .cap{font-size:1.65rem;left:calc(83.33% - 13px);bottom:220px}
+  @keyframes climb{0%,18%{left:calc(16.66% - 13px);bottom:112px}50%,62%{left:calc(50% - 13px);bottom:166px}100%{left:calc(83.33% - 13px);bottom:220px}}
+  .why{grid-template-columns:1fr;gap:16px}
+  .fgrid{grid-template-columns:1fr}
+  .wa-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:50px;height:50px}
+}
+
+/* Print styles for Enrollments by college report */
+@media print{
+  header,footer,.sidenav,.drawer-backdrop,.wa-fab,.cbar,.tabs,.no-print,.stats{display:none!important}
+  .shell{display:block}
+  body{background:#fff;color:#000;padding:0}
+  .wrap{max-width:none;padding:0}
+  .tw{border:1px solid #999;overflow:visible}
+  table{min-width:0}
+  th,td{color:#000;background:#fff!important}
+  details.rep-detail{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to main content</a>
+<header id="hdr"><div class="wrap">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" title="Menu" aria-expanded="false" aria-controls="sideDrawer">⋮</button>
+<a class="logo" href="#home"><span aria-hidden="true">🎓</span> NextStep Education</a>
+<button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+<nav id="nav" aria-label="Primary"></nav>
+<a class="btn sm hcta" href="#apply">Free counselling</a>
+</div></header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidenav" id="sideDrawer" aria-label="Menu">
+<p class="sidenav-title">Menu</p>
+<div id="sideNav" style="display:flex;flex-direction:column;gap:4px"></div>
+<div class="side-cta"><a class="btn sm" href="#apply">Free counselling</a></div>
+</aside>
+<div class="content-col">
+<main class="wrap" id="app"></main>
+
+<footer><div class="wrap fgrid">
+<div><div class="logo" style="margin-bottom:6px"><span aria-hidden="true">🎓</span> NextStep Education</div>
+<p>Free admission guidance for students after 12th or Intermediate.</p>
+<p id="footContact"></p></div>
+<div><b>Explore</b>
+<a href="#finder">Find my college</a>
+<a href="#colleges">Partner colleges</a>
+<a href="#apply">Get counselling</a>
+<a href="#home" data-scroll="contact">Contact us</a></div>
+<div><b>Good to know</b>
+<p>Free for students, always. Partner colleges pay us when a student takes admission through us. We list only our partners, so please compare other options too. We never guarantee admission.</p></div>
+</div></footer>
+</div>
+</div>
+
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37A9.86 9.86 0 0 1 12.05 2.1c2.63 0 5.1 1.03 6.96 2.89a9.8 9.8 0 0 1 2.88 6.97c0 5.45-4.43 9.88-9.84 9.88m8.4-18.28A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.71 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.39"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
+<script>
+// === Site configuration (update placeholder contact details before going live) ===
+const CONFIG = {
+  brandName: 'NextStep Education',
+  // Supabase: use the publishable/anon key ONLY — never service_role.
+  supabaseUrl: 'https://dxprjtsqdakzmmltqyyw.supabase.co',
+  supabaseAnonKey: 'sb_publishable_G03MPFdjV_yxh0bZNGsrAw_kVkuMdmi',
+  // PLACEHOLDER contact values — replace with your real details before launch.
+  whatsappNumber: '910000000000', // Country code + digits only, no + or spaces (PLACEHOLDER)
+  phoneDisplay: '+91 00000 00000 (placeholder)',
+  email: 'hello@example.com', // PLACEHOLDER
+  hours: 'Mon–Sat, 10:00 AM – 6:00 PM IST',
+  isPlaceholderContact: true
+};
+
+const ready = !CONFIG.supabaseUrl.startsWith('PASTE') && !!window.supabase;
+const sb = ready ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey) : null;
+const STREAMS = ['Engineering','Medical','Commerce','Arts & Humanities','Law','Design','Science','Other'];
+const ICON = {'Engineering':'⚙️','Medical':'🩺','Commerce':'📊','Arts & Humanities':'🎨','Law':'⚖️','Design':'✏️','Science':'🔬','Other':'🎓'};
+const STATUS = ['New','Contacted','Counselled','Enrolled','Not interested'];
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (q, r=document) => r.querySelector(q);
+const $$ = (q, r=document) => [...r.querySelectorAll(q)];
+const opts = (a, sel) => a.map(x => `<option${x===sel?' selected':''}>${esc(x)}</option>`).join('');
+const fmtDate = d => { if(!d) return '—'; const dt = new Date(d); return isNaN(dt) ? '—' : dt.toLocaleDateString('en-IN'); };
+
+let colleges=[], leads=[], collegeCrm={}, leadCrm={}, crmReady=true, crmError='', admin=false, tab='leads', editId=null, prefill='', armed=null, armTimer=null, cmp=[], step=1, renderSeq=0, lastOpener=null;
+let pf={stream:'', pct:null, collegeCity:''}, fin={stream:'', pct:null, city:''};
+const isMissingTableErr = err => !!err && (err.code === '42P01' || err.code === 'PGRST205' || /does not exist|schema cache/i.test(err.message || ''));
+const isMissingFnErr = err => !!err && (err.code === '42883' || err.code === 'PGRST202' || /could not find the function|does not exist/i.test(err.message || ''));
+const isVisibleCollege = c => c.active !== false && !c.archived;
+const telHref = p => 'tel:' + String(p||'').replace(/[^\d+]/g, '');
+const waHrefFor = (p, text) => {
+  const digits = String(p||'').replace(/\D/g, '');
+  const full = digits.length === 10 ? '91' + digits : digits;
+  return `https://wa.me/${full}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+};
+
+function initStaticConfig(){
+  const msg = encodeURIComponent(`Hi ${CONFIG.brandName}, I finished 12th/Intermediate and would like free counselling.`);
+  $('#waFab').href = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+  $('#footContact').innerHTML = `${esc(CONFIG.phoneDisplay)}<br><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
+}
+
+function applyTheme(t){
+  if(t==='dark' || t==='light') document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+  const isDark = t==='dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches);
+  const btn = $('#themeBtn');
+  if(btn){ btn.textContent = isDark ? '☀️' : '🌙'; btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode'); btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode'; }
+}
+function initTheme(){
+  let saved = null;
+  try{ saved = localStorage.getItem('ns-theme'); }catch{}
+  applyTheme(saved);
+  if(window.matchMedia){
+    const mq = window.matchMedia('(prefers-color-scheme:dark)');
+    if(mq.addEventListener) mq.addEventListener('change', () => { if(!document.documentElement.dataset.theme) applyTheme(null); });
+  }
+}
+
+function flash(t, isOk){
+  const target = $('.mbox') || $('#app');
+  let m = $('#flash');
+  if(!m){ m = document.createElement('div'); m.id = 'flash'; }
+  target.prepend(m);
+  m.className = 'note' + (isOk ? ' ok' : '');
+  m.setAttribute('role', 'status');
+  m.textContent = t;
+  clearTimeout(m._t);
+  m._t = setTimeout(() => m.remove(), 4500);
+}
+async function fetchAll(buildQuery){
+  const pageSize = 1000;
+  let all = [], from = 0;
+  while(true){
+    const q = buildQuery();
+    const res = typeof q.range === 'function' ? await q.range(from, from + pageSize - 1) : await q;
+    if(res.error) return res;
+    const chunk = res.data || [];
+    all = all.concat(chunk);
+    if(typeof q.range !== 'function' || chunk.length < pageSize) break;
+    from += pageSize;
+  }
+  return {data: all, error: null};
+}
+async function loadColleges(){
+  if(!sb) return;
+  const {data, error} = await fetchAll(() => sb.from('colleges').select('*').order('name'));
+  if(error) flash('Could not load colleges: ' + error.message);
+  else {
+    colleges = data || [];
+    const activeIds = new Set(colleges.filter(isVisibleCollege).map(c => c.id));
+    cmp = cmp.filter(id => activeIds.has(id));
+  }
+}
+async function loadLeads(){
+  const {data, error} = await fetchAll(() => sb.from('leads').select('*, colleges:college_id(name)').order('created_at', {ascending:false}));
+  if(error) flash('Could not load leads: ' + error.message);
+  else leads = data || [];
+}
+async function loadCrm(){
+  if(!sb || !admin) return;
+  const [cRes, lRes] = await Promise.all([
+    fetchAll(() => sb.from('college_crm').select('*')),
+    fetchAll(() => sb.from('lead_crm').select('*'))
+  ]);
+  const err = cRes.error || lRes.error;
+  if(err){
+    if(isMissingTableErr(err)){
+      crmReady = false; crmError = '';
+    } else {
+      crmReady = false;
+      crmError = 'Could not load CRM data: ' + err.message;
+    }
+    return;
+  }
+  crmReady = true; crmError = '';
+  collegeCrm = {};
+  (cRes.data || []).forEach(r => collegeCrm[r.college_id] = r);
+  leadCrm = {};
+  (lRes.data || []).forEach(r => leadCrm[r.lead_id] = r);
+}
+const getLeadCrm = id => leadCrm[id] || {verified:false, verified_at:null, follow_up_date:'', notes:''};
+const getCollegeCrm = id => collegeCrm[id] || {verified:false, verified_at:null, contact_person:'', contact_phone:'', contact_email:'', notes:''};
+async function checkAdmin(id){
+  const {data} = await sb.from('admins').select('user_id').eq('user_id', id).maybeSingle();
+  return !!data;
+}
+const setup = () => ready ? '' : '<div class="note">Supabase is not connected yet. Check <code>CONFIG.supabaseUrl</code> and <code>CONFIG.supabaseAnonKey</code> at the top of this file.</div>';
+
+function collegeCard(c, btn){
+  return `<div class="card ccard"><div class="ico" aria-hidden="true">${ICON[(c.streams||[])[0]]||'🎓'}</div>
+<div class="meta">${esc(c.city)} · ${esc(c.type||'Partner')}</div>
+<h3>${esc(c.name)}</h3>
+<div>${(c.streams||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+<div class="fee">${esc(c.fees||'Fees on enquiry')}</div>
+<p class="muted" style="font-size:.88rem;margin-bottom:10px">${esc(c.approval||'')}</p>
+${btn?`<div class="card-foot"><a class="btn sm" href="#apply" data-pick="${esc(c.id)}">Enquire</a><label class="cmp"><input type="checkbox" data-cmp="${esc(c.id)}"${cmp.includes(c.id)?' checked':''}> Compare</label></div>`:''}</div>`;
+}
+
+function viewContact(){
+  const msg = encodeURIComponent(`Hi ${CONFIG.brandName}, I would like free counselling after 12th.`);
+  const waHref = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+  return `<section id="contact"><h2>Contact us</h2>
+<p class="muted">Have a question before filling the form? Reach a counsellor directly. Free for students, always.</p>
+${CONFIG.isPlaceholderContact ? '<div class="note">Placeholder contact details are shown below. Update <code>CONFIG</code> at the top of <code>index.html</code> with your real phone number and email before launch.</div>' : ''}
+<div class="contact-grid">
+<div class="card"><b style="display:block;margin-bottom:4px">Phone &amp; WhatsApp</b><div>${esc(CONFIG.phoneDisplay)}</div><div style="margin-top:8px"><a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">Open WhatsApp chat →</a></div></div>
+<div class="card"><b style="display:block;margin-bottom:4px">Email</b><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a><p class="muted" style="font-size:.86rem;margin:6px 0 0">We usually reply within one working day.</p></div>
+<div class="card"><b style="display:block;margin-bottom:4px">Counselling hours</b><div>${esc(CONFIG.hours)}</div><p class="muted" style="font-size:.86rem;margin:6px 0 0">Parents and guardians are welcome on every call.</p></div>
+</div></section>`;
+}
+
+function viewHome(){
+  const activeColleges = colleges.filter(isVisibleCollege);
+  return `${setup()}<section class="hero2"><div class="txt"><h1>Take your next step to the right college.</h1>
+<p class="lead">Finished 12th or Intermediate? Compare partner colleges on fees and approvals, then let a counsellor guide you through admission. Free for students.</p>
+<div class="row"><a class="btn sun" href="#finder">Find my college</a><a class="btn ghost" href="#apply">Talk to a counsellor</a></div></div>
+<div class="stairs"><div class="stair s1"><b>Tell us about you</b><span>A 2-minute form</span></div><div class="stair s2"><b>Get a shortlist</b><span>Counsellor call-back</span></div><div class="stair s3"><b>Apply with support</b><span>Forms, documents, scholarships</span></div><div class="cap" aria-hidden="true">🎓</div></div></section>
+
+<section><h2>Why students pick NextStep</h2><div class="why">
+<div><b>Free for students</b>We’re paid by partner colleges when a student takes admission through us, never by you.</div>
+<div><b>Fees and approvals upfront</b>See each college’s city, streams, fees and approvals before you speak to anyone.</div>
+<div><b>A real person on the phone</b>A counsellor builds your shortlist with you and helps with forms, documents and scholarships.</div>
+<div><b>Parents are welcome</b>If you’re under 18, bring a parent or guardian into the conversation.</div></div></section>
+
+<section><div class="between"><h2 style="margin:0">Featured partner colleges</h2><a class="btn alt sm" href="#colleges">See all colleges</a></div>
+<div class="grid">${activeColleges.slice(0,3).map(c=>collegeCard(c,true)).join('')||'<p class="muted">Partner colleges will appear here once connected.</p>'}</div></section>
+
+<section><div class="cta"><h2>Not sure which college fits you?</h2><p>Answer three quick questions, or ask a counsellor. It costs you nothing.</p>
+<div class="row"><a class="btn sun" href="#finder">Find my college</a><a class="btn ghost" href="#apply">Get free counselling</a></div></div></section>
+
+<section><h2>Common questions</h2>
+<details class="faq"><summary>Do I have to pay anything?</summary><p class="muted">No. Our counselling and admission support is completely free for students. We are paid by our partner colleges.</p></details>
+<details class="faq"><summary>Do you guarantee admission?</summary><p class="muted">No. We help you choose suitable colleges and handle the process well, but admission is decided by the colleges.</p></details>
+<details class="faq"><summary>How do you earn money?</summary><p class="muted">We earn a fee from a partner college when a student takes admission through us. It never costs you anything. Because we list only our partners, it is a good idea to compare other options too.</p></details>
+<details class="faq"><summary>What details do I need to share?</summary><p class="muted">Your name, phone number, city, 12th percentage and stream. If you are under 18, please involve a parent or guardian.</p></details></section>
+${viewContact()}`;
+}
+
+function viewColleges(){
+  return `${setup()}<section><h2>Our partner colleges</h2>
+<p class="muted">Our service is free for students. We are paid by these partner colleges when a student takes admission through us. We list only our partners, so please compare other colleges too.</p>
+<div class="bar"><input id="q" placeholder="Search by name or city" aria-label="Search colleges"><select id="fs" aria-label="Filter by stream"><option value="">All streams</option>${opts(STREAMS)}</select></div>
+<div class="grid" id="clist"></div></section>`;
+}
+function fillColleges(){
+  const q = ($('#q').value||'').toLowerCase(), f = $('#fs').value;
+  const r = colleges.filter(c => isVisibleCollege(c) && (!f||(c.streams||[]).includes(f)) && (c.name+' '+c.city).toLowerCase().includes(q));
+  $('#clist').innerHTML = r.length ? r.map(c=>collegeCard(c,true)).join('') : '<p class="muted">No colleges match your search.</p>';
+}
+
+function viewFinder(){
+  const activeColleges = colleges.filter(isVisibleCollege);
+  const cities = [...new Set(activeColleges.map(c=>c.city))].sort();
+  const chips = (arr, cur) => arr.map(([v,l]) => `<button type="button" class="chip${cur===v?' on':''}" aria-pressed="${cur===v?'true':'false'}" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+  return `${setup()}<section><h2>Find my college</h2><p class="muted">Three quick questions, then see matching partner colleges. No invented match scores—a counsellor checks eligibility with you.</p>
+<div class="card">
+<label>1. Which stream interests you?</label><div class="chips" data-k="stream">${chips(STREAMS.map(s=>[s,(ICON[s]||'')+' '+s]), fin.stream)}</div>
+<label for="pr">2. Your 12th percentage (optional — shared with your counsellor only, not used to filter): <b id="pv">${fin.pct==null?'move slider to set':fin.pct+'%'}</b></label><input id="pr" type="range" min="35" max="100" value="${fin.pct==null?75:fin.pct}" style="margin-bottom:16px">
+<label>3. Preferred college city</label><div class="chips" data-k="city" style="margin-bottom:0">${chips([['','Anywhere'],...cities.map(c=>[c,c])], fin.city)}</div>
+</div><div id="fres"></div></section>`;
+}
+function fillFinder(){
+  const el = $('#fres');
+  if(!fin.stream){ el.innerHTML = '<p class="muted" style="margin-top:16px">Pick a stream to see matching partner colleges.</p>'; return; }
+  const all = colleges.filter(c => isVisibleCollege(c) && (c.streams||[]).includes(fin.stream));
+  const here = fin.city ? all.filter(c=>c.city===fin.city) : all;
+  const other = fin.city ? all.filter(c=>c.city!==fin.city) : [];
+  const grid = a => `<div class="grid">${a.map(c=>collegeCard(c,true)).join('')}</div>`;
+  const heading = all.length
+    ? `${here.length} partner college${here.length===1?'':'s'} for ${esc(fin.stream)}${fin.city?' in '+esc(fin.city):''}`
+    : `No partner colleges listed for ${esc(fin.stream)} yet`;
+  el.innerHTML = `<h3 style="margin-top:22px">${heading}</h3>
+<p class="muted">Results match your stream and city using our partner colleges only. A counsellor will check eligibility against your marks and entrance scores.</p>
+${here.length ? grid(here) : (fin.city && other.length ? `<p class="muted">No partner colleges for ${esc(fin.stream)} in ${esc(fin.city)} yet. Showing options in other cities below.</p>` : '')}
+${other.length ? `<h3 style="margin-top:20px">In other cities</h3>${grid(other)}` : ''}
+<p style="margin-top:20px"><a class="btn" href="#apply" data-fin="1">Get my shortlist from a counsellor</a></p>`;
+}
+
+function viewApply(){
+  const activeColleges = colleges.filter(isVisibleCollege);
+  return `${setup()}<section><h2>Get free counselling</h2><p class="muted">Fill in your details and a counsellor will contact you. There is no charge for students.${pf.collegeCity ? ` Looking at colleges in <b>${esc(pf.collegeCity)}</b>.` : ''}</p>
+<div id="done" class="note ok" role="status" hidden></div>
+<div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="pgWrap"><i id="pg"></i></div>
+<p class="muted" id="sl" style="margin-bottom:10px" aria-live="polite"></p>
+<div class="card"><div class="form" id="lf">
+<div data-s="1"><label for="n">Full name <span class="req">*</span></label><input id="n" autocomplete="name" maxlength="100" required></div>
+<div data-s="1"><label for="p">Phone / WhatsApp <span class="req">*</span></label><input id="p" type="tel" autocomplete="tel" maxlength="18" placeholder="e.g. 9876543210" required></div>
+<div data-s="1"><label for="e">Email (optional)</label><input id="e" type="email" autocomplete="email" maxlength="150"></div>
+<div data-s="1"><label for="ci">Your home city <span class="req">*</span></label><input id="ci" maxlength="80" placeholder="Where you live" required></div>
+
+<div data-s="2"><label for="b">Board / University (optional)</label><input id="b" maxlength="80" placeholder="e.g. CBSE, State Board, Intermediate"></div>
+<div data-s="2"><label for="pc">12th percentage <span class="req">*</span></label><input id="pc" type="number" min="0" max="100" step="0.1" value="${pf.pct==null?'':esc(pf.pct)}" required></div>
+<div data-s="2"><label for="st">Stream interested in <span class="req">*</span></label><select id="st" required><option value="">Select</option>${opts(STREAMS, pf.stream)}</select></div>
+<div data-s="2"><label for="co">Preferred partner college</label><select id="co"><option value="">No preference</option>${activeColleges.map(c=>`<option value="${esc(c.id)}"${c.id===prefill?' selected':''}>${esc(c.name)} (${esc(c.city)})</option>`).join('')}</select></div>
+
+<input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+
+<div class="full" data-s="3">
+<div class="summary" id="reviewBox"></div>
+<label>Your age group <span class="req">*</span></label>
+<div class="age-row">
+<label class="chk"><input type="radio" name="age" value="under_18" id="ageU18"><span>Under 18</span></label>
+<label class="chk"><input type="radio" name="age" value="18_plus" id="age18"><span>18 or older</span></label>
+</div>
+<label class="chk"><input type="checkbox" id="cn"><span id="cnText">I agree to be contacted by NextStep Education about admissions. If I am under 18, my parent or guardian agrees to this contact. <span class="req">*</span></span></label>
+</div>
+<div class="full row" style="margin-top:4px"><button type="button" class="btn alt" id="bk">Back</button><button type="button" class="btn" id="nx">Next</button><button type="button" class="btn" id="sub">Submit details</button></div>
+<div class="full err" id="er" role="alert"></div>
+</div></div></section>`;
+}
+function fillReview(){
+  const v = id => $('#'+id).value.trim();
+  const col = colleges.find(c => c.id === v('co'));
+  $('#reviewBox').innerHTML = `
+<div><b>Name</b>${esc(v('n'))}</div>
+<div><b>Phone</b>${esc(v('p'))}</div>
+<div><b>Home city</b>${esc(v('ci'))}</div>
+<div><b>12th %</b>${esc(v('pc'))}%</div>
+<div><b>Stream</b>${esc(v('st'))}</div>
+<div><b>College</b>${esc(col ? col.name : 'No preference')}</div>`;
+}
+function showStep(n, moveFocus){
+  step = n;
+  $$('#lf [data-s]').forEach(e => e.hidden = e.dataset.s != n);
+  $('#pg').style.width = (n * 33.34) + '%';
+  $('#pgWrap').setAttribute('aria-valuenow', n);
+  $('#sl').textContent = `Step ${n} of 3`;
+  $('#bk').hidden = n == 1;
+  $('#nx').hidden = n == 3;
+  $('#sub').hidden = n != 3;
+  $('#er').textContent = '';
+  if(n == 3) fillReview();
+  if(moveFocus){
+    const first = $(`#lf [data-s="${n}"] input, #lf [data-s="${n}"] select`);
+    if(first) first.focus();
+  }
+}
+function stepErr(n){
+  const v = id => $('#'+id).value.trim();
+  if(n==1){
+    if(v('n').length < 2) return 'Please enter your full name (at least 2 characters).';
+    const phoneDigits = v('p').replace(/\D/g, '');
+    if(!/^\+?[\d\s()-]{10,18}$/.test(v('p')) || phoneDigits.length < 10 || phoneDigits.length > 15) return 'Please enter a valid phone number (10 to 15 digits).';
+    if(v('e') && !/^\S+@\S+\.\S+$/.test(v('e'))) return 'Enter a valid email or leave it blank.';
+    if(!v('ci')) return 'Please enter your home city.';
+  }
+  if(n==2){
+    if(v('pc')==='' || +v('pc')<0 || +v('pc')>100) return 'Enter your 12th percentage (0 to 100).';
+    if(!v('st')) return 'Please choose a stream.';
+  }
+  return '';
+}
+async function submitLead(){
+  const v = id => $('#'+id).value.trim(), er = $('#er'), b = $('#sub');
+  if(b.disabled) return;
+  const m1 = stepErr(1) || stepErr(2);
+  if(m1) return er.textContent = m1;
+  const ageEl = $('input[name="age"]:checked');
+  if(!ageEl) return er.textContent = 'Please select your age group.';
+  if(!$('#cn').checked) return er.textContent = 'Please tick the consent box.';
+  if(!sb) return er.textContent = 'The site is not connected to its database yet.';
+  er.textContent = '';
+  const mySeq = renderSeq;
+  const rawPhone = v('p').replace(/[^\d+]/g, '');
+  const phone = rawPhone.length > 15 ? rawPhone.slice(0, 15) : rawPhone;
+  const payload = {
+    name: v('n'), phone, email: v('e')||null, city: v('ci'),
+    board: v('b')||null, percent: +v('pc'), stream: v('st'),
+    college_id: v('co')||null, consent: true,
+    age_group: ageEl.value, notice_version: 'v1'
+  };
+  if(!$('#hp').value){
+    b.disabled = true; b.textContent = 'Submitting…';
+    let {error} = await sb.from('leads').insert(payload);
+    if(error && /age_group|notice_version/i.test(error.message || '')){
+      const legacy = {...payload}; delete legacy.age_group; delete legacy.notice_version;
+      ({error} = await sb.from('leads').insert(legacy));
+    }
+    if(mySeq !== renderSeq || !$('#sub')) return;
+    b.disabled = false; b.textContent = 'Submit details';
+    if(error) return er.textContent = 'Sorry, something went wrong. Please try again in a moment.';
+  }
+  if(mySeq !== renderSeq || !$('#done')) return;
+  prefill = ''; pf = {stream:'', pct:null, collegeCity:''};
+  $('#sl').hidden = true; $('#pgWrap').hidden = true; $('#lf').parentElement.hidden = true;
+  const d = $('#done'); d.hidden = false;
+  d.textContent = `Thank you, ${v('n')}! We have received your details and a counsellor will contact you soon.`;
+}
+
+function updateAdminStats(){
+  const el = $('#statEnrolled');
+  if(el) el.textContent = leads.filter(l => l.status === 'Enrolled').length;
+  const elTotal = $('#statTotal');
+  if(elTotal) elTotal.textContent = leads.length;
+  const elVer = $('#statVerified');
+  if(elVer) elVer.textContent = leads.filter(l => getLeadCrm(l.id).verified).length;
+  const wk = Date.now() - 6048e5;
+  const elWeek = $('#statWeek');
+  if(elWeek) elWeek.textContent = leads.filter(l => new Date(l.created_at) > wk).length;
+}
+
+function viewAdmin(){
+  if(!admin) return `${setup()}<div class="card login"><h2>Admin login</h2>
+<label for="em">Email</label><input id="em" type="email" autocomplete="username"><p></p>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p></p>
+<button type="button" class="btn" id="li">Log in</button><div class="err" id="er" role="alert"></div></div>`;
+  const wk = Date.now() - 6048e5, nw = leads.filter(l => new Date(l.created_at) > wk).length;
+  const verCount = leads.filter(l => getLeadCrm(l.id).verified).length;
+  return `<section><div class="between"><h2 style="margin:0">Admin CRM dashboard</h2><button type="button" class="btn alt sm no-print" id="lo">Log out</button></div>
+${crmError ? `<div class="note no-print">${esc(crmError)}</div>` : (!crmReady ? '<div class="note no-print">CRM verification tables are not set up yet. Run <code>migrations/002_admin_crm.sql</code> and <code>migrations/003_codex_hardening.sql</code> in Supabase SQL Editor to persist verification status, partner contacts, follow-up dates, and notes.</div>' : '')}
+<div class="stats">
+<div class="card stat"><b id="statTotal">${leads.length}</b>Total leads</div>
+<div class="card stat"><b id="statWeek">${nw}</b>New this week</div>
+<div class="card stat"><b id="statVerified">${verCount}</b>Verified leads</div>
+<div class="card stat"><b id="statEnrolled">${leads.filter(l=>l.status==='Enrolled').length}</b>Enrolled</div>
+<div class="card stat"><b>${colleges.length}</b>Partner colleges</div></div>
+<div class="tabs no-print">
+<button type="button" data-tab="leads" class="${tab==='leads'?'on':''}">Leads CRM</button>
+<button type="button" data-tab="colleges" class="${tab==='colleges'?'on':''}">Colleges CRM</button>
+<button type="button" data-tab="enrollments" class="${tab==='enrollments'?'on':''}">Enrollments by college</button></div>
+${tab==='leads'?adminLeads():tab==='colleges'?adminColleges():adminEnrollments()}</section>`;
+}
+
+function adminLeads(){
+  return `<div class="bar"><input id="lq" placeholder="Search name, phone, city, stream" aria-label="Search leads"><select id="ls" aria-label="Filter leads by status"><option value="">All statuses</option>${opts(STATUS)}</select><select id="lv" aria-label="Filter leads by verification"><option value="">All verification</option><option value="verified">Verified</option><option value="unverified">Unverified</option></select><label class="chk" style="font-size:.86rem"><input type="checkbox" id="exFull"><span>Include marks &amp; notes</span></label><button type="button" class="btn sm" id="ex">Export CSV</button></div>
+<div class="tw"><table><thead><tr><th>Date</th><th>Student</th><th>Contact</th><th>12th % · Stream</th><th>College</th><th>Verification</th><th>Status</th><th>Actions</th></tr></thead><tbody id="lb"></tbody></table></div>`;
+}
+function getFilteredLeads(){
+  const q = (($('#lq') && $('#lq').value) || '').toLowerCase();
+  const f = ($('#ls') && $('#ls').value) || '';
+  const vf = ($('#lv') && $('#lv').value) || '';
+  return leads.filter(l => {
+    const crm = getLeadCrm(l.id);
+    if(f && l.status !== f) return false;
+    if(vf === 'verified' && !crm.verified) return false;
+    if(vf === 'unverified' && crm.verified) return false;
+    const enrCol = colleges.find(c => c.id === l.enrolled_college_id);
+    const colTxt = ((l.colleges && l.colleges.name) || '') + ' ' + ((enrCol && enrCol.name) || '');
+    return (l.name+' '+l.phone+' '+l.city+' '+l.stream+' '+colTxt).toLowerCase().includes(q);
+  });
+}
+function fillLeads(){
+  const r = getFilteredLeads();
+  $('#lb').innerHTML = r.length ? r.map(l => {
+    const crm = getLeadCrm(l.id);
+    const enrCol = l.status === 'Enrolled' && l.enrolled_college_id ? colleges.find(c => c.id === l.enrolled_college_id) : null;
+    const colDisplay = enrCol ? `${esc(enrCol.name)}<span class="sub-meta">Enrolled college</span>` : esc((l.colleges && l.colleges.name) || '—');
+    return `<tr>
+<td>${fmtDate(l.created_at)}${crm.follow_up_date?`<span class="sub-meta">Follow-up: ${esc(crm.follow_up_date)}</span>`:''}</td>
+<td><b>${esc(l.name)}</b><span class="sub-meta">${esc(l.city)}</span></td>
+<td>${esc(l.phone)}${l.email?`<span class="sub-meta">${esc(l.email)}</span>`:''}</td>
+<td>${esc(l.percent)}%<span class="sub-meta">${esc(l.stream)}</span></td>
+<td>${colDisplay}</td>
+<td><span class="vbadge ${crm.verified?'ok':'pend'}">${crm.verified?'Verified':'Pending'}</span></td>
+<td><select data-st="${esc(l.id)}" aria-label="Status for ${esc(l.name)}">${opts(STATUS, l.status)}</select></td>
+<td style="white-space:nowrap"><button type="button" class="btn alt sm" data-vlead="${esc(l.id)}">Open CRM</button> <button type="button" class="btn bad sm" data-dl="${esc(l.id)}">Delete</button></td></tr>`;
+  }).join('')
+    : '<tr><td colspan="8" class="muted">No leads match your filters.</td></tr>';
+}
+
+function adminColleges(){
+  const c = colleges.find(x => x.id === editId) || {};
+  const isActive = editId ? c.active !== false : false;
+  const curStreams = new Set(c.streams || []);
+  return `<div class="card" id="collegeFormCard" style="margin-bottom:16px"><h3>${editId?'Edit college':'Add a partner college'}</h3><div class="form">
+<div><label for="cn1">Name <span class="req">*</span></label><input id="cn1" value="${esc(c.name)}"></div>
+<div><label for="cc">City <span class="req">*</span></label><input id="cc" value="${esc(c.city)}"></div>
+<div><label for="ct">Type</label><input id="ct" value="${esc(c.type||'Private')}"></div>
+<div><label for="cf">Fees</label><input id="cf" value="${esc(c.fees)}"></div>
+<div class="full"><label>Streams <span class="req">*</span></label><div class="stream-grid" id="csGrid">${STREAMS.map(s => `<label class="chk"><input type="checkbox" name="cstream" value="${esc(s)}"${curStreams.has(s)?' checked':''}><span>${esc(s)}</span></label>`).join('')}</div></div>
+<div class="full"><label for="ca">Approval / accreditation</label><input id="ca" value="${esc(c.approval)}"></div>
+<div class="full"><label class="chk"><input type="checkbox" id="cact"${isActive?' checked':''}><span>Active (visible on the public site once verified)</span></label></div>
+<div class="full row"><button type="button" class="btn" id="cv">${editId?'Save changes':'Add college'}</button>${editId?'<button type="button" class="btn alt" id="cx">Cancel</button>':''}</div>
+<div class="full err" id="er" role="alert"></div></div></div>
+<div class="bar"><input id="cq" placeholder="Search colleges by name, city, or stream" aria-label="Search partner colleges"><select id="cvf" aria-label="Filter colleges by verification"><option value="">All verification</option><option value="verified">Verified</option><option value="unverified">Unverified</option></select><label class="chk" style="font-size:.86rem"><input type="checkbox" id="carch"><span>Show archived</span></label></div>
+<div class="tw"><table><thead><tr><th>College</th><th>Streams</th><th>Fees</th><th>Visibility</th><th>Verification</th><th>Actions</th></tr></thead><tbody id="cb"></tbody></table></div>`;
+}
+function fillAdminColleges(){
+  const tb = $('#cb'); if(!tb) return;
+  const q = (($('#cq') && $('#cq').value) || '').toLowerCase();
+  const vf = ($('#cvf') && $('#cvf').value) || '';
+  const showArch = !!($('#carch') && $('#carch').checked);
+  const r = colleges.filter(x => {
+    if(!showArch && x.archived) return false;
+    const crm = getCollegeCrm(x.id);
+    if(vf === 'verified' && !crm.verified) return false;
+    if(vf === 'unverified' && crm.verified) return false;
+    return (x.name+' '+x.city+' '+(x.streams||[]).join(' ')).toLowerCase().includes(q);
+  });
+  tb.innerHTML = r.length ? r.map(x => {
+    const crm = getCollegeCrm(x.id);
+    const lcount = leads.filter(l => (l.enrolled_college_id || l.college_id) === x.id).length;
+    const ecount = leads.filter(l => (l.enrolled_college_id || l.college_id) === x.id && l.status === 'Enrolled').length;
+    const visLabel = x.archived ? 'Archived' : (x.active === false ? 'Hidden' : 'Active');
+    return `<tr>
+<td><b>${esc(x.name)}</b><span class="sub-meta">${esc(x.city)} · ${lcount} lead${lcount===1?'':'s'} · ${ecount} enrolled</span></td>
+<td>${esc((x.streams||[]).join(', '))}</td>
+<td>${esc(x.fees||'—')}</td>
+<td><span class="tag${x.active===false||x.archived?' off':' ok'}">${visLabel}</span></td>
+<td><span class="vbadge ${crm.verified?'ok':'pend'}">${crm.verified?'Verified':'Pending'}</span></td>
+<td style="white-space:nowrap"><button type="button" class="btn alt sm" data-vcol="${esc(x.id)}">View / Verify</button> <button type="button" class="btn alt sm" data-ed="${esc(x.id)}">Edit</button> <button type="button" class="btn alt sm" data-arch="${esc(x.id)}">${x.archived?'Unarchive':'Archive'}</button> <button type="button" class="btn bad sm" data-dc="${esc(x.id)}">Delete</button></td></tr>`;
+  }).join('') : '<tr><td colspan="6" class="muted">No partner colleges match your filters.</td></tr>';
+}
+async function saveCollege(){
+  const v = id => $('#'+id).value.trim();
+  const streams = $$('input[name="cstream"]:checked').map(el => el.value);
+  if(!v('cn1') || !v('cc') || !streams.length) return $('#er').textContent = 'Name, city and at least one stream are required.';
+  const o = {name:v('cn1'), city:v('cc'), type:v('ct')||'Private', streams, fees:v('cf'), approval:v('ca'), active:$('#cact').checked};
+  const {error} = editId ? await sb.from('colleges').update(o).eq('id', editId) : await sb.from('colleges').insert(o);
+  if(error) return $('#er').textContent = 'Could not save: ' + error.message;
+  editId = null; await loadColleges(); render();
+}
+
+function buildEnrollmentRows(){
+  const map = new Map();
+  colleges.forEach(c => map.set(c.id, {id:c.id, name:c.name, city:c.city, active:isVisibleCollege(c), total:0, enrolled:[]}));
+  const unassigned = {id:'__none__', name:'No preference / Unassigned', city:'—', active:true, total:0, enrolled:[]};
+  leads.forEach(l => {
+    const cid = l.status === 'Enrolled' ? (l.enrolled_college_id || l.college_id) : l.college_id;
+    const bucket = (cid && map.has(cid)) ? map.get(cid) : unassigned;
+    bucket.total++;
+    if(l.status === 'Enrolled') bucket.enrolled.push(l);
+  });
+  const rows = [...map.values()].sort((a,b) => b.enrolled.length - a.enrolled.length || a.name.localeCompare(b.name));
+  if(unassigned.total > 0 || unassigned.enrolled.length > 0) rows.push(unassigned);
+  return rows;
+}
+function adminEnrollments(){
+  const rows = buildEnrollmentRows();
+  const totLeads = rows.reduce((s,r) => s + r.total, 0);
+  const totEnrolled = rows.reduce((s,r) => s + r.enrolled.length, 0);
+  const withEnrolled = rows.filter(r => r.enrolled.length > 0);
+  return `<div class="between" style="margin-bottom:12px">
+<div><h3 style="margin:0">Enrollments by college</h3><p class="muted" style="margin:2px 0 0;font-size:.9rem">As of ${fmtDate(new Date().toISOString())}. Only leads marked “Enrolled” are counted.</p></div>
+<div class="row no-print"><button type="button" class="btn alt sm" id="repCopy">Copy report</button><button type="button" class="btn alt sm" id="repPrint">Print</button><button type="button" class="btn sm" id="repCsv">Export CSV</button></div>
+</div>
+<div class="tw"><table class="compact"><thead><tr><th>Partner college</th><th>City</th><th class="num">Total leads</th><th class="num">Enrolled</th></tr></thead>
+<tbody>${rows.map(r => `<tr><td>${esc(r.name)}${!r.active?' <span class="tag off">Hidden</span>':''}</td><td>${esc(r.city)}</td><td class="num">${r.total}</td><td class="num"><b>${r.enrolled.length}</b></td></tr>`).join('') || '<tr><td colspan="4" class="muted">No partner colleges yet.</td></tr>'}</tbody>
+<tfoot><tr><td colspan="2">Total</td><td class="num">${totLeads}</td><td class="num">${totEnrolled}</td></tr></tfoot></table></div>
+${withEnrolled.length ? `<h3 style="margin:22px 0 4px">Enrolled students per college</h3><p class="muted" style="font-size:.88rem;margin:0 0 8px">Expand a college to view details or copy its list to send directly.</p>
+${withEnrolled.map(r => `<details class="rep-detail"><summary>${esc(r.name)} (${esc(r.city)}) — ${r.enrolled.length} enrolled</summary>
+<div class="between" style="margin:10px 0 8px"><span class="muted" style="font-size:.86rem">${r.enrolled.length} enrolled student${r.enrolled.length===1?'':'s'}</span><button type="button" class="btn alt sm no-print" data-copycol="${esc(r.id)}">Copy list</button></div>
+<div class="tw"><table class="compact"><thead><tr><th>Enrolled date</th><th>Student</th><th>Phone</th><th>Stream</th><th>City</th></tr></thead><tbody>
+${r.enrolled.map(l => `<tr><td>${l.enrolled_at ? fmtDate(l.enrolled_at) : 'Unknown'}</td><td>${esc(l.name)}</td><td>${esc(l.phone)}</td><td>${esc(l.stream)}</td><td>${esc(l.city)}</td></tr>`).join('')}
+</tbody></table></div></details>`).join('')}` : '<p class="muted" style="margin-top:16px">No leads are marked “Enrolled” yet.</p>'}`;
+}
+
+const sheetSafe = s => { s = String(s==null?'':s); return /^[\s]*[=+\-@\t\r]/.test(s) ? "'" + s : s; };
+const csvCell = s => '"' + sheetSafe(s).replace(/"/g,'""') + '"';
+const tsvCell = s => sheetSafe(String(s==null?'':s).replace(/[\t\r\n]+/g,' '));
+function downloadCsv(name, header, rows){
+  const csv = [header, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
+  const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportCsv(){
+  const includeFull = !!($('#exFull') && $('#exFull').checked);
+  const filtered = getFilteredLeads();
+  const h = includeFull
+    ? ['Date','Name','Phone','Email','City','Board','Percent','Stream','Preferred college','Enrolled college','Status','Verified','Follow-up date','Internal notes']
+    : ['Date','Name','Phone','Email','City','Stream','Preferred college','Enrolled college','Status','Verified','Follow-up date'];
+  const rows = filtered.map(l => {
+    const crm = getLeadCrm(l.id);
+    const enrCol = l.enrolled_college_id ? colleges.find(c => c.id === l.enrolled_college_id) : null;
+    const prefName = (l.colleges && l.colleges.name) || '';
+    const enrName = (enrCol && enrCol.name) || '';
+    return includeFull
+      ? [(l.created_at||'').slice(0,10), l.name, l.phone, l.email, l.city, l.board, l.percent, l.stream, prefName, enrName, l.status, crm.verified?'Yes':'No', crm.follow_up_date||'', crm.notes||'']
+      : [(l.created_at||'').slice(0,10), l.name, l.phone, l.email, l.city, l.stream, prefName, enrName, l.status, crm.verified?'Yes':'No', crm.follow_up_date||''];
+  });
+  downloadCsv('nextstep-leads.csv', h, rows);
+}
+function openDialog(label, html){
+  closeDialogs();
+  lastOpener = document.activeElement;
+  const d = document.createElement('dialog');
+  d.className = 'modal';
+  d.setAttribute('aria-label', label);
+  d.innerHTML = `<div class="mbox">${html}</div>`;
+  d.addEventListener('click', ev => { if(ev.target === d) d.close(); });
+  d.addEventListener('close', () => { d.remove(); if(lastOpener && typeof lastOpener.focus === 'function') lastOpener.focus(); });
+  document.body.append(d);
+  if(typeof d.showModal === 'function') d.showModal();
+  const mx = $('#mx', d); if(mx) mx.focus();
+  return d;
+}
+function closeDialogs(){
+  $$('dialog.modal').forEach(d => { if(d.open && typeof d.close === 'function') d.close(); else d.remove(); });
+}
+function openLeadCrm(id){
+  const l = leads.find(x => x.id === id); if(!l) return;
+  const crm = getLeadCrm(id);
+  const enrVal = l.enrolled_college_id || l.college_id || '';
+  const ageTxt = l.age_group === 'under_18' ? 'Under 18 (parent/guardian)' : l.age_group === '18_plus' ? '18+' : 'Age not recorded';
+  const consentLabel = l.consent ? `Self-declared (${ageTxt}, ${l.notice_version || 'v1'})` : '—';
+  const dis = (!crmReady && crmError) ? ' disabled' : '';
+  openDialog('Student CRM details', `
+<div class="between"><h3 style="margin:0">${esc(l.name)}</h3><button type="button" class="btn alt sm" id="mx">Close</button></div>
+<div class="crm-kv">
+<div><b>Phone / WhatsApp</b><a href="${esc(telHref(l.phone))}">${esc(l.phone)}</a></div>
+<div><b>Email</b>${l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : '—'}</div>
+<div><b>Home city</b>${esc(l.city)}</div>
+<div><b>Board</b>${esc(l.board||'—')}</div>
+<div><b>12th percentage</b>${esc(l.percent)}%</div>
+<div><b>Stream</b>${esc(l.stream)}</div>
+<div><b>Preferred college</b>${esc(l.colleges && l.colleges.name) || 'No preference'}</div>
+<div><b>Submitted</b>${fmtDate(l.created_at)}</div>
+<div><b>Consent</b>${esc(consentLabel)}</div>
+</div>
+<div class="crm-actions">
+<a class="btn alt sm" href="${esc(telHref(l.phone))}">Call</a>
+<a class="btn alt sm" href="${esc(waHrefFor(l.phone, `Hi ${l.name}, this is ${CONFIG.brandName} regarding your free college counselling enquiry.`))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+${l.email ? `<a class="btn alt sm" href="mailto:${esc(l.email)}">Email</a>` : ''}
+<button type="button" class="btn alt sm" id="crmCopyLead">Copy details</button>
+</div>
+<div class="form">
+<div><label for="lcStatus">Lead status</label><select id="lcStatus">${opts(STATUS, l.status)}</select></div>
+<div><label for="lcEnrCol">Enrolled college (if enrolled)</label><select id="lcEnrCol"><option value="">Same as preferred / Unassigned</option>${colleges.map(c=>`<option value="${esc(c.id)}"${c.id===enrVal?' selected':''}>${esc(c.name)} (${esc(c.city)})</option>`).join('')}</select></div>
+<div><label for="lcFollow">Next follow-up date</label><input id="lcFollow" type="date" value="${esc(crm.follow_up_date||'')}"${dis}></div>
+<div class="full"><label class="chk"><input type="checkbox" id="lcVer"${crm.verified?' checked':''}${dis}><span>Student details verified${crm.verified_at ? ` (last verified ${fmtDate(crm.verified_at)})` : ''}</span></label></div>
+<div class="full"><label for="lcNotes">Internal verification &amp; call notes (admin only)</label><textarea id="lcNotes" class="crm-notes" maxlength="2000" placeholder="e.g. Verified phone and 12th marks, parent spoke on call, documents pending…"${dis}>${esc(crm.notes||'')}</textarea></div>
+<div class="full row"><button type="button" class="btn" id="lcSave" data-id="${esc(id)}"${dis}>Save verification &amp; notes</button><div class="err" id="crmErr" role="alert" style="margin:0">${crmError ? esc(crmError) : ''}</div></div>
+</div>`);
+}
+function openCollegeCrm(id){
+  const c = colleges.find(x => x.id === id); if(!c) return;
+  const crm = getCollegeCrm(id);
+  const lcount = leads.filter(l => (l.enrolled_college_id || l.college_id) === id).length;
+  const ecount = leads.filter(l => (l.enrolled_college_id || l.college_id) === id && l.status === 'Enrolled').length;
+  const dis = (!crmReady && crmError) ? ' disabled' : '';
+  openDialog('College CRM details', `
+<div class="between"><h3 style="margin:0">${esc(c.name)}</h3><button type="button" class="btn alt sm" id="mx">Close</button></div>
+<div class="crm-kv">
+<div><b>City</b>${esc(c.city)}</div>
+<div><b>Type</b>${esc(c.type||'Private')}</div>
+<div><b>Streams</b>${esc((c.streams||[]).join(', '))}</div>
+<div><b>Fees</b>${esc(c.fees||'—')}</div>
+<div><b>Approval</b>${esc(c.approval||'—')}</div>
+<div><b>Visibility</b>${c.archived?'Archived':(c.active===false?'Hidden':'Active')}</div>
+<div><b>Total leads</b>${lcount}</div>
+<div><b>Enrolled</b>${ecount}</div>
+</div>
+<div class="crm-actions">
+${crm.contact_phone ? `<a class="btn alt sm" href="${esc(telHref(crm.contact_phone))}">Call contact</a><a class="btn alt sm" href="${esc(waHrefFor(crm.contact_phone))}" target="_blank" rel="noopener noreferrer">WhatsApp contact</a>` : ''}
+${crm.contact_email ? `<a class="btn alt sm" href="mailto:${esc(crm.contact_email)}">Email contact</a>` : ''}
+<button type="button" class="btn alt sm" id="crmCopyCol">Copy details</button>
+<button type="button" class="btn alt sm" data-edfromcrm="${esc(id)}">Edit public listing</button>
+</div>
+<div class="form">
+<div><label for="ccPerson">Partner contact person</label><input id="ccPerson" maxlength="120" value="${esc(crm.contact_person||'')}" placeholder="e.g. Admissions Officer"${dis}></div>
+<div><label for="ccPhone">Contact phone / WhatsApp</label><input id="ccPhone" maxlength="25" value="${esc(crm.contact_phone||'')}" placeholder="e.g. +91 98XXXXXXXX"${dis}></div>
+<div class="full"><label for="ccEmail">Contact email</label><input id="ccEmail" type="email" maxlength="150" value="${esc(crm.contact_email||'')}" placeholder="admissions@college.edu.in"${dis}></div>
+<div class="full"><label class="chk"><input type="checkbox" id="ccVer"${crm.verified?' checked':''}${dis}><span>College verified (fees, approvals, and partner agreement checked)${crm.verified_at ? ` — ${fmtDate(crm.verified_at)}` : ''}</span></label></div>
+<div class="full"><label for="ccNotes">Internal CRM notes (admin only, never shown publicly)</label><textarea id="ccNotes" class="crm-notes" maxlength="2000" placeholder="e.g. Fee structure verified, MOU valid till…, admission deadline…"${dis}>${esc(crm.notes||'')}</textarea></div>
+<div class="full row"><button type="button" class="btn" id="ccSave" data-id="${esc(id)}"${dis}>Save verification &amp; notes</button><div class="err" id="crmErr" role="alert" style="margin:0">${crmError ? esc(crmError) : ''}</div></div>
+</div>`);
+}
+function exportEnrollmentsCsv(){
+  const h = ['Partner college','City','Total leads','Enrolled'];
+  const rows = buildEnrollmentRows().map(r => [r.name, r.city, r.total, r.enrolled.length]);
+  downloadCsv('nextstep-enrollments-by-college.csv', h, rows);
+}
+async function copyText(txt, okMsg){
+  try{ await navigator.clipboard.writeText(txt); flash(okMsg, true); }
+  catch{ flash('Could not copy automatically. Please select the table and copy it.'); }
+}
+
+function confirmTwice(t, key){
+  if(armed === key){ armed = null; clearTimeout(armTimer); return true; }
+  armed = key;
+  const orig = t.textContent;
+  t.textContent = 'Click again';
+  clearTimeout(armTimer);
+  armTimer = setTimeout(() => { if(armed === key){ armed = null; t.textContent = orig; } }, 4000);
+  return false;
+}
+
+function cbar(){
+  let b = $('#cbar');
+  if(!b){ b = document.createElement('div'); b.id = 'cbar'; document.body.append(b); }
+  const hide = document.body.classList.contains('route-admin');
+  const show = cmp.length > 0 && !hide;
+  document.body.classList.toggle('has-cmp', show);
+  b.className = show ? 'cbar' : '';
+  b.setAttribute('aria-live', 'polite');
+  b.innerHTML = show
+    ? `<span>${cmp.length} selected${cmp.length<2?' (pick at least 2)':''}</span>${cmp.length>1?'<button type="button" class="btn sm" id="cgo">Compare</button>':''}<button type="button" class="btn alt sm" id="cclr">Clear</button>`
+    : '';
+}
+function showCmp(){
+  const cs = cmp.map(id => colleges.find(c => c.id === id)).filter(Boolean);
+  const row = (l, f) => `<tr><th>${l}</th>${cs.map(c => `<td>${f(c)}</td>`).join('')}</tr>`;
+  openDialog('Compare partner colleges', `
+<div class="between"><h3 style="margin:0">Compare partner colleges</h3><button type="button" class="btn alt sm" id="mx">Close</button></div>
+<div class="tw"><table class="compact"><thead><tr><th>Field</th>${cs.map(c=>`<th>${esc(c.name)}</th>`).join('')}</tr></thead>
+<tbody>${row('City',c=>esc(c.city))}${row('Type',c=>esc(c.type))}${row('Streams',c=>esc((c.streams||[]).join(', ')))}${row('Fees',c=>esc(c.fees||'—'))}${row('Approval',c=>esc(c.approval||'—'))}</tbody></table></div>
+<p class="muted" style="font-size:.86rem;margin:12px 0">Only partner colleges are listed here. Compare other options too.</p>
+<a class="btn" href="#apply" id="mx2">Get counselling on these</a>`);
+}
+
+function closeMenu(){
+  document.body.classList.remove('menu-open');
+  const b = $('#menuBtn');
+  if(b) b.setAttribute('aria-expanded', 'false');
+}
+function clearAdminState(){
+  admin = false; leads = []; leadCrm = {}; collegeCrm = {}; editId = null; crmReady = true; crmError = '';
+  closeDialogs();
+}
+
+async function render(){
+  const seq = ++renderSeq;
+  armed = null; clearTimeout(armTimer);
+  closeDialogs();
+  const r = (location.hash || '#home').slice(1);
+  const route = ['home','finder','colleges','apply','admin'].includes(r) ? r : 'home';
+  document.body.classList.toggle('route-admin', route === 'admin');
+  if(route === 'admin' && admin){
+    await Promise.all([loadLeads(), loadColleges(), loadCrm()]);
+    if(seq !== renderSeq) return;
+  }
+  const navItems = [['home','Home'],['finder','Find my college'],['colleges','Partner colleges'],['apply','Get counselling']];
+  const navHtml = navItems
+    .map(([k,t]) => `<a href="#${k}" class="${k===route?'on':''}"${k===route?' aria-current="page"':''}>${t}</a>`).join('');
+  $('#nav').innerHTML = navHtml;
+  const sideNav = $('#sideNav');
+  if(sideNav) sideNav.innerHTML = navHtml + '<a href="#home" data-scroll="contact">Contact us</a>' + `<a href="#admin" class="${route==='admin'?'on':''}"${route==='admin'?' aria-current="page"':''}>Admin</a>`;
+  $('#app').innerHTML = {home:viewHome, finder:viewFinder, colleges:viewColleges, apply:viewApply, admin:viewAdmin}[route]();
+  if(route === 'colleges') fillColleges();
+  if(route === 'finder') fillFinder();
+  if(route === 'apply') showStep(1);
+  if(route === 'admin' && admin && tab === 'leads') fillLeads();
+  if(route === 'admin' && admin && tab === 'colleges') fillAdminColleges();
+  cbar();
+  closeMenu();
+}
+
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+document.addEventListener('click', async e => {
+  if(e.target.id === 'drawerBackdrop'){ closeMenu(); return; }
+  const t = e.target.closest('button,a'); if(!t) return;
+  const d = t.dataset;
+  if(t.id === 'themeBtn'){
+    const isDark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme:dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    try{ localStorage.setItem('ns-theme', next); }catch{}
+    applyTheme(next);
+    return;
+  }
+  if(t.id === 'menuBtn'){
+    const open = document.body.classList.toggle('menu-open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  if(d.scroll){
+    e.preventDefault();
+    if(location.hash !== '#home' && location.hash !== ''){ location.hash = '#home'; setTimeout(() => { const el = $('#'+d.scroll); if(el) el.scrollIntoView({behavior:'smooth'}); }, 120); }
+    else { const el = $('#'+d.scroll); if(el) el.scrollIntoView({behavior:'smooth'}); }
+    closeMenu();
+    return;
+  }
+  if(d.pick) prefill = d.pick;
+  if(t.id === 'sub') submitLead();
+  if(t.id === 'nx'){ const m = stepErr(step); if(m) $('#er').textContent = m; else showStep(step+1, true); }
+  if(t.id === 'bk') showStep(step-1, true);
+  if(t.classList.contains('chip')){
+    fin[t.parentElement.dataset.k] = d.v;
+    $$('.chip', t.parentElement).forEach(x => { const on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    fillFinder();
+  }
+  if(d.fin){ pf = {stream:fin.stream, pct:fin.pct, collegeCity:fin.city}; prefill = ''; }
+  if(t.id === 'cgo') showCmp();
+  if(t.id === 'cclr'){ cmp = []; render(); }
+  if(t.id === 'mx' || t.id === 'mx2') closeDialogs();
+  if(t.id === 'li'){
+    if(!sb) return $('#er').textContent = 'Supabase is not configured.';
+    const {data, error} = await sb.auth.signInWithPassword({email:$('#em').value.trim(), password:$('#pw').value});
+    if(error) return $('#er').textContent = 'Login failed: ' + error.message;
+    if(!await checkAdmin(data.user.id)){ await sb.auth.signOut(); return $('#er').textContent = 'This account is not an admin.'; }
+    admin = true; render();
+  }
+  if(t.id === 'lo'){
+    const {error} = await sb.auth.signOut();
+    if(error) return flash('Log out failed: ' + error.message);
+    clearAdminState();
+    render();
+  }
+  if(d.tab){ tab = d.tab; editId = null; render(); }
+  if(t.id === 'ex') exportCsv();
+  if(t.id === 'repCsv') exportEnrollmentsCsv();
+  if(t.id === 'repPrint') window.print();
+  if(t.id === 'repCopy'){
+    const lines = [['Partner college','City','Total leads','Enrolled'].map(tsvCell).join('\t'), ...buildEnrollmentRows().map(r => [r.name, r.city, r.total, r.enrolled.length].map(tsvCell).join('\t'))];
+    copyText(lines.join('\n'), 'Enrollment report copied to clipboard.');
+  }
+  if(d.copycol){
+    e.preventDefault(); e.stopPropagation();
+    const row = buildEnrollmentRows().find(r => r.id === d.copycol);
+    if(row){
+      const lines = [tsvCell(`Enrollments — ${row.name} (${row.city})`), ['Enrolled date','Student','Phone','Stream','City'].map(tsvCell).join('\t'), ...row.enrolled.map(l => [l.enrolled_at ? fmtDate(l.enrolled_at) : 'Unknown', l.name, l.phone, l.stream, l.city].map(tsvCell).join('\t'))];
+      copyText(lines.join('\n'), `Copied ${row.enrolled.length} enrolled student(s) for ${row.name}.`);
+    }
+  }
+  if(d.dl && confirmTwice(t, 'l'+d.dl)){
+    const {error} = await sb.from('leads').delete().eq('id', d.dl);
+    if(error) return flash('Delete failed: ' + error.message);
+    leads = leads.filter(l => l.id !== d.dl);
+    delete leadCrm[d.dl];
+    fillLeads(); updateAdminStats();
+  }
+  if(d.vlead) openLeadCrm(d.vlead);
+  if(d.vcol) openCollegeCrm(d.vcol);
+  if(d.arch){
+    const c = colleges.find(x => x.id === d.arch); if(!c) return;
+    const nextArch = !c.archived;
+    const {error} = await sb.from('colleges').update({archived:nextArch, active: nextArch ? false : c.active}).eq('id', d.arch);
+    if(error) return flash('Could not update archive status: ' + error.message);
+    c.archived = nextArch; if(nextArch) c.active = false;
+    fillAdminColleges();
+    flash(nextArch ? `${c.name} archived.` : `${c.name} unarchived.`, true);
+  }
+  if(d.edfromcrm){
+    closeDialogs();
+    editId = d.edfromcrm; render();
+    const fc = $('#collegeFormCard'); if(fc) fc.scrollIntoView({behavior:'smooth', block:'start'});
+    const cn1 = $('#cn1'); if(cn1) cn1.focus();
+  }
+  if(t.id === 'crmCopyLead'){
+    const id = $('#lcSave').dataset.id, l = leads.find(x => x.id === id), crm = getLeadCrm(id);
+    if(l) copyText([`Student: ${l.name}`, `Phone: ${l.phone}`, l.email ? `Email: ${l.email}` : '', `Home city: ${l.city}`, `12th %: ${l.percent}%`, `Stream: ${l.stream}`, `Preferred college: ${(l.colleges&&l.colleges.name)||'No preference'}`, `Status: ${l.status}`, `Verified: ${crm.verified?'Yes':'No'}`, crm.follow_up_date ? `Follow-up: ${crm.follow_up_date}` : ''].filter(Boolean).join('\n'), 'Student summary copied (internal notes omitted).');
+  }
+  if(t.id === 'crmCopyCol'){
+    const id = $('#ccSave').dataset.id, c = colleges.find(x => x.id === id), crm = getCollegeCrm(id);
+    if(c) copyText([`College: ${c.name}`, `City: ${c.city}`, `Streams: ${(c.streams||[]).join(', ')}`, `Fees: ${c.fees||'—'}`, `Approval: ${c.approval||'—'}`, `Verified: ${crm.verified?'Yes':'No'}`, crm.contact_person ? `Contact: ${crm.contact_person}` : '', crm.contact_phone ? `Phone: ${crm.contact_phone}` : '', crm.contact_email ? `Email: ${crm.contact_email}` : ''].filter(Boolean).join('\n'), 'College summary copied (internal notes omitted).');
+  }
+  if(t.id === 'lcSave'){
+    const id = t.dataset.id, l = leads.find(x => x.id === id), prev = getLeadCrm(id);
+    const ver = $('#lcVer').checked, st = $('#lcStatus').value, enrColId = $('#lcEnrCol').value || null, fu = $('#lcFollow').value || null, notes = $('#lcNotes').value.trim() || null;
+    if(!crmReady) return $('#crmErr').textContent = crmError || 'Run CRM migrations before saving verification or notes.';
+    t.disabled = true; t.textContent = 'Saving…'; $('#crmErr').textContent = '';
+    let saved = false;
+    if(typeof sb.rpc === 'function'){
+      const rpcRes = await sb.rpc('save_lead_crm', {
+        p_lead_id: id, p_status: st, p_enrolled_college_id: st === 'Enrolled' ? enrColId : null,
+        p_verified: ver, p_follow_up_date: fu, p_notes: notes
+      });
+      if(!rpcRes.error && rpcRes.data){
+        l.status = rpcRes.data.status;
+        l.enrolled_at = rpcRes.data.enrolled_at;
+        l.enrolled_college_id = rpcRes.data.enrolled_college_id;
+        leadCrm[id] = {lead_id:id, verified:rpcRes.data.verified, verified_at:rpcRes.data.verified_at, follow_up_date:rpcRes.data.follow_up_date, notes:rpcRes.data.notes, updated_at:rpcRes.data.updated_at};
+        saved = true;
+      } else if(rpcRes.error && !isMissingFnErr(rpcRes.error)){
+        t.disabled = false; t.textContent = 'Save verification & notes';
+        return $('#crmErr').textContent = 'CRM save failed: ' + rpcRes.error.message;
+      }
+    }
+    if(!saved){
+      const patch = st === 'Enrolled' ? {status:st, enrolled_college_id:enrColId} : {status:st, enrolled_college_id:null};
+      let stRes = await sb.from('leads').update(patch).eq('id', id);
+      if(stRes.error && /enrolled_college_id/i.test(stRes.error.message || '')){
+        stRes = await sb.from('leads').update({status:st}).eq('id', id);
+      }
+      if(stRes.error){ t.disabled = false; t.textContent = 'Save verification & notes'; return $('#crmErr').textContent = 'Status update failed: ' + stRes.error.message; }
+      const rec = {lead_id:id, verified:ver, verified_at: ver ? (prev.verified_at || new Date().toISOString()) : null, follow_up_date:fu, notes, updated_at:new Date().toISOString()};
+      const crmRes = await sb.from('lead_crm').upsert(rec);
+      if(crmRes.error){ t.disabled = false; t.textContent = 'Save verification & notes'; return $('#crmErr').textContent = 'CRM save failed: ' + crmRes.error.message; }
+      if(st !== l.status) l.enrolled_at = st === 'Enrolled' ? (l.enrolled_at || new Date().toISOString()) : null;
+      l.status = st;
+      l.enrolled_college_id = st === 'Enrolled' ? enrColId : null;
+      leadCrm[id] = rec;
+    }
+    closeDialogs();
+    fillLeads(); updateAdminStats();
+    flash('Student CRM updated.', true);
+  }
+  if(t.id === 'ccSave'){
+    const id = t.dataset.id, prev = getCollegeCrm(id);
+    if(!crmReady) return $('#crmErr').textContent = crmError || 'Run CRM migrations before saving verification or notes.';
+    const ver = $('#ccVer').checked;
+    const rec = {
+      college_id: id, verified: ver, verified_at: ver ? (prev.verified_at || new Date().toISOString()) : null,
+      contact_person: $('#ccPerson').value.trim() || null, contact_phone: $('#ccPhone').value.trim() || null,
+      contact_email: $('#ccEmail').value.trim() || null, notes: $('#ccNotes').value.trim() || null,
+      updated_at: new Date().toISOString()
+    };
+    if(rec.contact_email && !/^\S+@\S+\.\S+$/.test(rec.contact_email)) return $('#crmErr').textContent = 'Enter a valid contact email or leave it blank.';
+    t.disabled = true; t.textContent = 'Saving…'; $('#crmErr').textContent = '';
+    const {error} = await sb.from('college_crm').upsert(rec);
+    if(error){ t.disabled = false; t.textContent = 'Save verification & notes'; return $('#crmErr').textContent = 'CRM save failed: ' + error.message; }
+    collegeCrm[id] = rec;
+    closeDialogs();
+    fillAdminColleges();
+    flash('College CRM updated.', true);
+  }
+  if(t.id === 'cv') saveCollege();
+  if(t.id === 'cx'){ editId = null; render(); }
+  if(d.ed){
+    editId = d.ed; render();
+    const fc = $('#collegeFormCard'); if(fc) fc.scrollIntoView({behavior:'smooth', block:'start'});
+    const cn1 = $('#cn1'); if(cn1) cn1.focus();
+  }
+  if(d.dc && confirmTwice(t, 'c'+d.dc)){
+    const {error} = await sb.from('colleges').delete().eq('id', d.dc);
+    if(error) return flash('Delete failed: ' + error.message);
+    delete collegeCrm[d.dc];
+    if(editId === d.dc) editId = null;
+    await loadColleges(); render();
+  }
+});
+document.addEventListener('input', e => {
+  if(e.target.id === 'q') fillColleges();
+  if(e.target.id === 'lq') fillLeads();
+  if(e.target.id === 'cq') fillAdminColleges();
+  if(e.target.id === 'pr'){ fin.pct = +e.target.value; $('#pv').textContent = fin.pct + '%'; }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if(t.id === 'fs') fillColleges();
+  if(t.dataset.cmp){
+    if(t.checked && cmp.length >= 3){ t.checked = false; flash('You can compare up to 3 colleges.'); }
+    else cmp = t.checked ? [...cmp, t.dataset.cmp] : cmp.filter(x => x !== t.dataset.cmp);
+    cbar();
+  }
+  if(t.id === 'ls' || t.id === 'lv') fillLeads();
+  if(t.id === 'cvf' || t.id === 'carch') fillAdminColleges();
+  if(t.dataset.st){
+    const l = leads.find(x => x.id === t.dataset.st);
+    const prevStatus = l ? l.status : t.value;
+    t.disabled = true;
+    const {error} = await sb.from('leads').update({status:t.value}).eq('id', t.dataset.st);
+    t.disabled = false;
+    if(error){
+      t.value = prevStatus;
+      return flash('Could not update status: ' + error.message);
+    }
+    if(l){
+      l.status = t.value;
+      l.enrolled_at = t.value === 'Enrolled' ? (l.enrolled_at || new Date().toISOString()) : null;
+      if(t.value !== 'Enrolled') l.enrolled_college_id = null;
+    }
+    fillLeads();
+    updateAdminStats();
+    flash(`Status updated to ${t.value}.`, true);
+  }
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeDialogs();
+    closeMenu();
+  }
+  if(e.key === 'Enter' && (e.target.id === 'pw' || e.target.id === 'em')){
+    const li = $('#li'); if(li) li.click();
+  }
+  if(e.key === 'Enter' && e.target.closest('#lf') && e.target.tagName !== 'BUTTON' && step < 3){
+    e.preventDefault();
+    const nx = $('#nx'); if(nx) nx.click();
+  }
+});
+
+initTheme();
+initStaticConfig();
+(async () => {
+  if(sb){
+    const {data} = await sb.auth.getSession();
+    if(data && data.session && await checkAdmin(data.session.user.id)) admin = true;
+    if(typeof sb.auth.onAuthStateChange === 'function'){
+      sb.auth.onAuthStateChange(async (_evt, session) => {
+        if(!session){
+          if(admin){
+            clearAdminState();
+            if((location.hash||'').slice(1) === 'admin') render();
+          }
+          return;
+        }
+        const ok = await checkAdmin(session.user.id);
+        if(!ok && admin){
+          clearAdminState();
+          if((location.hash||'').slice(1) === 'admin') render();
+        }
+      });
+    }
+    await loadColleges();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

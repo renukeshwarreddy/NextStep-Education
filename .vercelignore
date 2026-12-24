@@ -1,0 +1,11 @@
+schema.sql
+migrations/
+docs/
+*.sql
+*.md
+.git
+.gitignore
+.env
+.env.*
+*.pem
+*.key
